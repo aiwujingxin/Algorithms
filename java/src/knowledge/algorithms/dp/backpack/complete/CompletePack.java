@@ -13,13 +13,14 @@ import leetcode.problems.*;
  * @see LeetCode377     组合总和IV  物品循环在里面:排列数
  * @see LeetCode638     大礼包
  * @see LeetCode3592    硬币面值还原
+ * @see LeetCode983     最低票价
  */
 public interface CompletePack {
 
     /**
-     * @param C 第i种物品的费用是Ci
-     * @param W 第i种物品的价值是Wi
-     * @param V 容量为V
+     * @param C 第 i 种物品的费用是Ci
+     * @param W 第 i 种物品的价值是Wi
+     * @param V 容量为 V
      */
     int backPack(int[] C, int[] W, int V);
 }

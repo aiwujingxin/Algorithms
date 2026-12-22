@@ -2,8 +2,9 @@ package leetcode.problems;
 
 import common.TreeNode;
 
-import java.util.ArrayList;
+import java.util.*;
 import java.util.List;
+import java.util.Stack;
 
 /**
  * @author wujingxinit@outlook.com
@@ -11,29 +12,33 @@ import java.util.List;
  */
 public class LeetCode971 {
 
-    int index = 0;
-    List<Integer> res = new ArrayList<>();
-
     public List<Integer> flipMatchVoyage(TreeNode root, int[] voyage) {
-        if (dfs(root, voyage)) {
-            return res;
+        List<Integer> res = new ArrayList<>();
+        Stack<TreeNode> stack = new Stack<>();
+        int i = 0;
+        TreeNode cur = root;
+        while (cur != null || !stack.isEmpty()) {
+            while (cur != null) {
+                if (cur.val != voyage[i]) {
+                    return List.of(-1);
+                }
+                i++;
+                if (cur.left != null && i < voyage.length && cur.left.val != voyage[i]) {
+                    res.add(cur.val);
+                    TreeNode temp = cur.left;
+                    cur.left = cur.right;
+                    cur.right = temp;
+                }
+                stack.push(cur);
+                cur = cur.left;
+            }
+            cur = stack.pop();
+            cur = cur.right;
         }
-        return List.of(-1);
+        if (i != voyage.length) {
+            return List.of(-1);
+        }
+        return res;
     }
 
-    boolean dfs(TreeNode root, int[] v) {
-        if (root == null) {
-            return true;
-        }
-
-        if (root.val != v[index++]) {
-            return false;
-        }
-
-        if (root.left != null && root.left.val != v[index]) {
-            res.add(root.val);
-            return dfs(root.right, v) && dfs(root.left, v);
-        }
-        return dfs(root.left, v) && dfs(root.right, v);
-    }
 }

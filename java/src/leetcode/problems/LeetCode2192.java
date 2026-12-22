@@ -9,48 +9,31 @@ import java.util.*;
 public class LeetCode2192 {
 
     public List<List<Integer>> getAncestors(int n, int[][] edges) {
-        Map<Integer, List<Integer>> graph = new HashMap<>();
-        Set<Integer>[] parents = new HashSet[n];
-        int[] indegrees = new int[n];
+        List<List<Integer>> res = new ArrayList<>();
+        List<Integer>[] graph = new ArrayList[n];
         for (int i = 0; i < n; i++) {
-            graph.put(i, new ArrayList<>());
-            parents[i] = new HashSet<>();
+            graph[i] = new ArrayList<>();
+            res.add(new ArrayList<>());
         }
-
         for (int[] edge : edges) {
-            graph.get(edge[0]).add(edge[1]);
-            parents[edge[1]].add(edge[0]);
-            indegrees[edge[1]]++;
+            graph[edge[1]].add(edge[0]);
         }
-
-        Queue<Integer> queue = new LinkedList<>();
         for (int i = 0; i < n; i++) {
-            if (indegrees[i] == 0) {
-                queue.offer(i);
-            }
-        }
-
-        while (!queue.isEmpty()) {
-            int size = queue.size();
-            for (int i = 0; i < size; i++) {
+            boolean[] visited = new boolean[n];
+            Queue<Integer> queue = new LinkedList<>();
+            queue.offer(i);
+            visited[i] = true;
+            while (!queue.isEmpty()) {
                 int cur = queue.poll();
-                for (int next : graph.get(cur)) {
-                    for (int parent : parents[cur]) {
-                        parents[next].add(parent);
-                    }
-                    indegrees[next]--;
-                    if (indegrees[next] == 0) {
-                        queue.offer(next);
+                for (int parent : graph[cur]) {
+                    if (!visited[parent]) {
+                        visited[parent] = true;
+                        res.get(i).add(parent);
+                        queue.offer(parent);
                     }
                 }
             }
-        }
-
-        List<List<Integer>> res = new ArrayList<>();
-        for (int i = 0; i < n; i++) {
-            List<Integer> list = new ArrayList<>(parents[i]);
-            Collections.sort(list);
-            res.add(list);
+            Collections.sort(res.get(i));
         }
         return res;
     }

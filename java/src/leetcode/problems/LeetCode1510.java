@@ -6,20 +6,30 @@ package leetcode.problems;
  */
 public class LeetCode1510 {
 
+    private Boolean[] memo;        // true: 必胜, false: 必败, null: 未计算
+
     public boolean winnerSquareGame(int n) {
-        Boolean[] memo = new Boolean[n + 1];
-        return dfs(n, memo);
+        memo = new Boolean[n + 1];
+        return canWin(n);
     }
 
-    private boolean dfs(int n, Boolean[] memo) {
+    private boolean canWin(int n) {
+        if (n == 0) {
+            return false;          // 无子可取，当前玩家输
+        }
         if (memo[n] != null) {
             return memo[n];
         }
-        for (int i = 1; i < (int) Math.sqrt(n); i++) {
-            if (!dfs(n - (i * i), memo)) {
-                return memo[n] = true;
+        // 枚举所有可取的平方数
+        for (int k = 1; k * k <= n; k++) {
+            int remaining = n - k * k;
+            // 如果存在一个后继让对手必败，则当前必胜
+            if (!canWin(remaining)) {
+                memo[n] = true;
+                return true;
             }
         }
-        return memo[n] = false;
+        memo[n] = false;           // 所有走法都让对手必胜，当前必败
+        return false;
     }
 }

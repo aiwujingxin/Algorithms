@@ -8,39 +8,27 @@ package leetcode.problems;
 public class LeetCode1156 {
 
     public int maxRepOpt1(String text) {
-        int n = text.length();
-        int[] freq = new int[26];
-        for (int i = 0; i < n; i++) {
-            freq[text.charAt(i) - 'a']++;
+        int[] total = new int[26];
+        for (char c : text.toCharArray()) {
+            total[c - 'a']++;
         }
-        int res = 0;
-        for (char cur = 'a'; cur <= 'z'; cur++) {
+        int ans = 0;
+        for (char target = 'a'; target <= 'z'; target++) {
             int left = 0;
-            int right = 0;
-            int other = 0;
-            while (right < n) {
-                char c = text.charAt(right);
-                if (c != cur) {
-                    other++;
+            int count = 0;
+            for (int right = 0; right < text.length(); right++) {
+                if (text.charAt(right) == target) {
+                    count++;
                 }
-                while (left < right && other > 1) {
-                    char d = text.charAt(left);
-                    if (d != cur) {
-                        other--;
+                while (right - left + 1 - count > 1) {
+                    if (text.charAt(left) == target) {
+                        count--;
                     }
                     left++;
                 }
-                if (other == 1) {
-                    if (freq[cur - 'a'] >= right - left + 1) {
-                        res = Math.max(res, right - left + 1);
-                    }
-                }
-                if (other == 0) {
-                    res = Math.max(res, right - left + 1);
-                }
-                right++;
+                ans = Math.max(ans, Math.min(right - left + 1, total[target - 'a']));
             }
         }
-        return res;
+        return ans;
     }
 }

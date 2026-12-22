@@ -54,7 +54,7 @@
 
 ### 🎯 贪心 · 位运算 · 前缀和差分
 
-* **贪心**：[Greedy](java/src/knowledge/algorithms/greedy/Greedy.java)（价值优先 / 区间问题 / 贪心构造 / 跳跃游戏 / 反悔贪心，配 [Greedy.md](java/src/knowledge/algorithms/greedy/Greedy.md)）
+* **贪心**：[Greedy](java/src/knowledge/algorithms/greedy/Greedy.java)（排序匹配 / 区间调度 / 覆盖扩张 / 动态选择 / 序列约束 / 字典序构造 / 反悔与延迟决策 / 图与树，配 [模型说明与模板边界](java/src/knowledge/algorithms/greedy/Greedy.md)）
 * **位运算**：[BIT](java/src/knowledge/algorithms/bit/BIT.java)（位运算技巧） · [XorBasis](java/src/knowledge/algorithms/bit/XorBasis.java)（线性基）
 * **前缀和 / 差分**：[PreSum](java/src/knowledge/algorithms/presumAnddiff/PreSum.java) · [PreDiff](java/src/knowledge/algorithms/presumAnddiff/PreDiff.java)
 

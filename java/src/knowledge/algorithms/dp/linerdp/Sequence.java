@@ -29,13 +29,14 @@ import leetcode.problems.*;
  * @see LeetCode44      通配符匹配
  * @see LeetCode97      交错字符串
  * @see LeetCode583     两个字符串的删除操作
+ * @see LeetCode516     最长回文子序列
+ * @see LeetCode1312    让字符串成为回文串的最少插入次数
  * @see LeetCode678     有效的括号字符串
  * @see LeetCode712     两个字符串的最小ASCII删除和
  * @see LeetCode718     最长公共子串
  * @see LeetCode727     最小窗口子序列
  * @see LeetCode1035    不相交的线
  * @see LeetCode1092    最短公共超序列
- * @see LeetCode1312    让字符串成为回文串的最少插入次数
  * @see LeetCode1458    两个子序列的最大点积
  * @see LeetCode1771    由子序列构造的最长回文串的长度
  * @see LeetCode3628    插入一个字母的最大子序列数
@@ -55,6 +56,8 @@ import leetcode.problems.*;
  * <其他>
  * @see LeetCode91      解码方法
  * @see LeetCode392     判断子序列
+ * @see LeetCode70      爬楼梯
+ * @see LeetCode983     最低票价
  */
 public interface Sequence {
 }
